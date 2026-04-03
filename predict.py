@@ -11,6 +11,13 @@ def predict(bacteria, antibiotic):
         bacteria = str(bacteria).strip().lower()
         antibiotic = str(antibiotic).strip()
 
+        # HANDLE UNKNOWN BACTERIA (IMPORTANT)
+        if bacteria not in le_bacteria.classes_:
+            return "Unknown Bacteria"
+
+        if antibiotic not in le_antibiotic.classes_:
+            return "Invalid Antibiotic"
+
         b = le_bacteria.transform([bacteria])[0]
         a = le_antibiotic.transform([antibiotic])[0]
 
@@ -25,9 +32,8 @@ def predict(bacteria, antibiotic):
 
     except Exception as e:
         print("ERROR:", e)
-        return "Invalid Input"
-
-
+        return "Error"
+    
 # SUGGEST FUNCTION (ADVANCED FEATURE)
 def suggest_antibiotics(bacteria):
     antibiotics = [
@@ -35,6 +41,9 @@ def suggest_antibiotics(bacteria):
         'Acide nalidixique','ofx','CIP','C','Co-trimoxazole',
         'Furanes','colistine'
     ]
+
+    if bacteria not in le_bacteria.classes_:
+        return []
 
     results = []
 
